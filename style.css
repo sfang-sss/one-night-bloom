@@ -1,6 +1,6 @@
-/* ONE NIGHT BLOOM — three screens: Bud (before), the Night (20:00–23:30), Wilt (after)
+/* three screens: Bud (before), the Night (20:00–23:30), Wilt (after)
    The page is the 1440 × 900 Figma frame, scaled to fit the window by script.js.
-   Gill Sans is a local font: it shows if installed, otherwise Cabin. */
+   Gill Sans*/
 :root{
   --serif: "Fraunces", Georgia, serif;
   --gill: "Gill Sans", "Gill Sans MT", "Cabin", sans-serif;

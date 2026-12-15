@@ -307,7 +307,12 @@ function startNight() {
 document.getElementById('countdown').addEventListener('click', startNight);
 document.getElementById('enter').addEventListener('click', startNight);
 
-/* Wilt → Night: replay the whole night in 30 seconds, then back to Wilt */
+
+
+
+
+
+/* Wilt → Night: REPLAY the whole night in 30 seconds, then back to Wilt */
 let replayTimer = null;
 let replayMinutes = 0;
 
@@ -365,7 +370,7 @@ document.fonts.ready.then(drawNight);
 
 
 /* =========================================================================
-   FLOWER DRAWING — flat graphic used for the small icon (you can skip this part)
+   FLOWER DRAWING — flat graphic used for the small icon
    ========================================================================= */
 // Night-blooming cereus — flat graphic style (cream ellipse petals, brown sepals, yellow-tipped stamens),
 // but the SHAPE follows a real bloom: side-view bud → turns to face you → white cup → sepals fling back → flat star.
@@ -402,6 +407,7 @@ function flowerSVG(o, wm) {
     const bt = Ly.bw ? sm(Ly.bw[0], Ly.bw[1], o) : t;
     parts.push({ z: z + lerp(Ly.bias[0], Ly.bias[1], bt), s: `<ellipse cx="0" cy="${f(-l / 2)}" rx="${f(w)}" ry="${f(l / 2)}" transform="rotate(${f(ang)})" fill="${fill}" fill-opacity="${op.toFixed(3)}"/>` });
   }
+
   // white cup + stamens with yellow tips + pistil, as in the original bloom
   const so = sm(.2, .45, o) * (1 - wm);
   if (so > .01) {
