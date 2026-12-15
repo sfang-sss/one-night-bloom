@@ -1,0 +1,121 @@
+/* ONE NIGHT BLOOM — three screens: Bud (before), the Night (20:00–23:30), Wilt (after)
+   The page is the 1440 × 900 Figma frame, scaled to fit the window by script.js.
+   Gill Sans is a local font: it shows if installed, otherwise Cabin. */
+:root{
+  --serif: "Fraunces", Georgia, serif;
+  --gill: "Gill Sans", "Gill Sans MT", "Cabin", sans-serif;
+  --ink: #F4EEE2;          /* text on the night screen */
+  --leaf: #E7EFE2;         /* headings on the green screens */
+  --sage: #CFDCC8;         /* small text on the green screens */
+  --accent: #FFBEA9;       /* the timeline */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050706;overflow:hidden}
+body{color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#viewport{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;width:1440px;height:900px;overflow:hidden;transform-origin:center;flex:none}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+
+/* ---------- the three screens: only one is visible at a time ---------- */
+.screen{position:absolute;inset:0;transition:opacity .9s ease,visibility .9s}
+.hidden{opacity:0;visibility:hidden}
+.green{background:linear-gradient(#09110D,#15241B)}
+.dark{background:linear-gradient(#050706,#0C1411)}
+.drawing{position:absolute;left:0;top:0;width:1440px;height:900px;pointer-events:none}
+
+/* shared text on the green screens (Bud and Wilt) */
+.nav-light{top:40px;font-family:var(--gill);font-size:12px;letter-spacing:.12em;line-height:1.17;color:var(--sage);opacity:.4;white-space:nowrap}
+.big-line{top:624px;font-family:var(--serif);font-size:40px;line-height:1.22;letter-spacing:.02em;color:var(--leaf);white-space:nowrap}
+.center-desc{left:500px;top:716px;width:440px;font-family:var(--serif);font-size:17px;line-height:26px;text-align:center;color:var(--sage);opacity:.4}
+.info-line{top:858px;font-family:var(--gill);font-size:11px;letter-spacing:.08em;line-height:1.2;color:var(--sage);opacity:.4;white-space:nowrap}
+#countdown{left:50%;right:auto;transform:translateX(-50%)}
+#countdown{transition:opacity .3s}
+#countdown:hover{opacity:.75}
+.replay{left:620px;top:801px;width:200px;height:39px;border:1px solid rgba(207,220,200,.5);border-radius:32px;font-family:var(--gill);font-size:11px;letter-spacing:.08em;line-height:1.2;color:rgba(231,239,226,.9);transition:background .3s,border-color .3s}
+.replay:hover{background:rgba(207,220,200,.08);border-color:rgba(207,220,200,.8)}
+
+/* record of the night (Wilt) */
+.record{position:absolute;left:0;top:0;color:var(--sage);font-family:var(--gill)}
+.record-label{position:absolute;left:56px;top:104px;font-size:11px;letter-spacing:.12em;opacity:.6;white-space:nowrap}
+.record-line{position:absolute;left:56px;top:140px;width:1px;height:304px;background:var(--sage);opacity:.35}
+.record-item{position:absolute;left:0;width:300px;height:40px}
+.record-item i{position:absolute;left:51px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--sage);opacity:.6}
+.record-item b{position:absolute;left:84px;top:0;font-weight:400;font-size:15px;letter-spacing:.06em;opacity:.9}
+.record-item em{position:absolute;left:84px;top:14px;font-weight:300;font-size:15px;opacity:.75;white-space:nowrap}
+
+/* title on every screen: goes back to the start */
+.small-title{left:1235px;top:31px;font-family:var(--serif);font-size:20px;letter-spacing:-.04em;line-height:1.25;color:var(--leaf);opacity:.6;white-space:nowrap;transition:opacity .3s}
+.small-title:hover{opacity:1}
+
+/* ---------- the night screen ---------- */
+.glow{left:170px;top:-100px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,230,196,.04),rgba(243,230,196,0))}
+#stars{transition:opacity .6s}
+#stars i{position:absolute;border-radius:50%;background:#F1F1F1}
+.photo{position:absolute;left:0;top:0;object-fit:contain}
+#fading{transition:opacity .6s}
+
+.nav{top:40px;font-family:var(--gill);font-size:12px;letter-spacing:.11em;line-height:1.17;white-space:nowrap;opacity:.4}
+.desc{left:56px;top:165px;width:280px;font-family:var(--serif);font-weight:300;font-size:18px;line-height:27px;opacity:.4;transition:opacity .35s}
+.small{font-family:var(--gill);font-size:11px;letter-spacing:.08em;line-height:18px}
+.info{left:56px;top:814px;opacity:.4}
+.caption{font-family:var(--gill);font-size:17px;letter-spacing:.08em;line-height:1.18;white-space:nowrap}
+.date{left:64px;top:686px;opacity:.4}
+#meta{left:964px;top:770px;opacity:.35}
+.label{top:850px;letter-spacing:.06em;opacity:.3}
+
+/* the clock: Fraunces italic, its weight is set by script.js (thin when closed, bold at full bloom) */
+#clock{position:absolute;left:54px;top:705px;font-family:var(--serif);font-style:italic;font-size:80px;line-height:1.24;
+  letter-spacing:-.04em;font-weight:100;white-space:nowrap;font-optical-sizing:auto;opacity:.6}
+
+/* BLOOM 26% and the small icon right after it */
+#readout{left:961px;top:703px;font-family:var(--serif);font-size:56px;line-height:1.23;white-space:nowrap;opacity:.8}
+#icon{top:714px;overflow:visible}
+
+/* ---------- the timeline slider (bottom-right) ----------
+   An <input type="range"> restyled to look like the Figma timeline:
+   a thin line, the part already passed in salmon, and a small round dot.
+   --p (0–100%) is set by script.js so the salmon part follows the dot. */
+#timeline{left:964px;top:824px;width:420px;height:24px;margin:0;background:transparent;cursor:pointer;
+  -webkit-appearance:none;appearance:none;--p:13%}
+#timeline:focus{outline:none}
+#timeline::-webkit-slider-runnable-track{height:3px;border-radius:2px;
+  background:linear-gradient(to right,var(--accent) 0 var(--p),rgba(244,238,226,.3) var(--p) 100%)}
+#timeline::-moz-range-track{height:3px;border-radius:2px;background:rgba(244,238,226,.3)}
+#timeline::-moz-range-progress{height:3px;border-radius:2px;background:var(--accent)}
+#timeline::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:var(--accent);transition:transform .15s}
+#timeline::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--accent)}
+#timeline:hover::-webkit-slider-thumb,#timeline:active::-webkit-slider-thumb{transform:scale(1.6)}
+#timeline:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(255,190,169,.35)}
+
+
+/* VISIT in the top nav: a link to the New York Botanical Garden website */
+.nav-link{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav-link:hover{border-bottom-color:currentColor}
+
+/* Wilt: the CLOSED line sits a little lower than the Bud countdown (Figma, Dec 8) */
+#wiltScreen .big-line{top:634px}
+.wilt-desc{top:701px}
+#countdown{top:613px}
+
+/* ABOUT in the top nav is a button: make it look like the rest of the nav */
+.about-link{letter-spacing:inherit;line-height:inherit;padding:0}
+
+/* ---------- the About page ---------- */
+.about-title{top:100px;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.22;letter-spacing:.02em;color:var(--leaf)}
+.about-intro{left:397px;top:196px;width:647px;font-family:var(--serif);font-size:16px;line-height:31px;text-align:center;color:var(--leaf);opacity:.8}
+.about-flower{position:absolute;left:399px;top:346px;width:647px;color:var(--sage)}
+.about-label{font-family:var(--gill);font-size:11px;letter-spacing:.12em;line-height:13px;opacity:.6}
+.about-body{margin-top:16px;font-family:var(--serif);font-size:16px;line-height:25px;opacity:.6}
+
+/* Bud: a slightly wider description; its last line is a link into the night */
+.bud-desc{left:456px;top:695px;width:528px}
+.enter{font-size:17px;line-height:26px;color:#fff;opacity:.6;transition:opacity .3s;padding:0}
+.enter:hover{opacity:1}
+/* the whole description has opacity .4, so lift the link back up to look like Figma (white at 60%) */
+.bud-desc{opacity:1;color:rgba(207,220,200,.4)}
+
+/* the timeline dims a little at full bloom (set by script.js) */
+#timeline{transition:opacity .6s}
