@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* record of the night (Wilt) */
 .record{position:absolute;left:0;top:0;color:var(--sage);font-family:var(--gill)}
 .record-label{position:absolute;left:56px;top:104px;font-size:11px;letter-spacing:.12em;opacity:.6;white-space:nowrap}
-.record-line{position:absolute;left:56px;top:140px;width:1px;height:304px;background:var(--sage);opacity:.35}
+.record-line{position:absolute;left:55px;top:140px;width:2px;height:304px;background:var(--sage);opacity:.35}
 .record-item{position:absolute;left:0;width:300px;height:40px}
 .record-item i{position:absolute;left:51px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--sage);opacity:.6}
 .record-item b{position:absolute;left:84px;top:0;font-weight:400;font-size:15px;letter-spacing:.06em;opacity:.9}

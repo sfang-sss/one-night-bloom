@@ -195,7 +195,7 @@ const notes = [
   [80,  'The name Epiphyllum comes from Greek: epi, “upon”, and phyllon, “leaf”. The flowers seem to grow from leaves, but those “leaves” are really flat stems.'],
   [FULL, 'Fully open, the flower is 25 to 30 cm long. In Chinese it has a nickname: “beauty under the moon”.'],
   [CLOSING, 'One or two hours after it opens fully, the flower starts to close. From the first petal to the last, the whole show lasts only about four hours.'],
-  [180, 'In Chinese, tán huā yí xiàn (昙花一些), “the cereus appears once”, describes something beautiful that is gone almost as soon as it appears.']
+  [180, 'In Chinese, tán huā yí xiàn (昙花一现), “the cereus appears once”, describes something beautiful that is gone almost as soon as it appears.']
 ];
 
 function noteFor(minutes) {        // the last note whose start time has passed
