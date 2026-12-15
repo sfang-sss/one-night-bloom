@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Night Bloom</title>
+<!-- Fraunces: variable font (weight 100–900, roman + italic). Cabin is only a fallback for Gill Sans. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Cabin:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <main id="stage">
+
+    <!-- =====================================================
+         SCREEN 1 — BUD: before the night, a countdown
+         ===================================================== -->
+    <section id="budScreen" class="screen green">
+      <p class="abs center nav-light"><button class="nav-link about-link">ABOUT</button> &nbsp;·&nbsp; <a class="nav-link" href="https://www.nybg.org/" target="_blank" rel="noopener">VISIT</a></p>
+      <img class="drawing" src="images/bud.svg" alt="A closed cereus bud on its stem" style="top:-20px">
+      <button id="countdown" class="abs center big-line" title="Skip to the night of the bloom">BLOOMS IN ≈ 03 D &nbsp;08 H &nbsp;00 M</button>
+      <p class="abs center-desc bud-desc">Once a year, on a summer night, the night-blooming cereus at the New York Botanical Garden opens for just three to four hours. This website counts down to that night, then follows the flower minute by minute as it opens and closes.<br>
+        <button id="enter" class="enter" title="Go to the night of the bloom">Come wait with us, or watch it here.</button></p>
+      <p class="abs center info-line">NEW YORK BOTANICAL GARDEN · &nbsp;2900 SOUTHERN BLVD, BRONX, NY 10458 · &nbsp;EXPECTED JUL 17, 2027 · &nbsp;20:00–23:30 · &nbsp;FREE ENTRY</p>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 2 — THE NIGHT: 20:00 – 23:30, follows the timeline
+         ===================================================== -->
+    <section id="nightScreen" class="screen dark hidden">
+      <div class="abs glow"></div>
+      <div id="stars"></div>
+
+      <!-- the flower: two photos crossfade between neighbouring frames of the bloom -->
+      <img id="photoA" class="photo" alt="">
+      <img id="photoB" class="photo" alt="The cereus right now">
+
+      <!-- this dims a little at full bloom (as in the 21:45 Figma screen) -->
+      <div id="fading">
+        <!-- a note about the flower: script.js changes it as the night goes on -->
+        <p class="abs desc" id="note">All evening, the bud hangs down from its flat green stem. Just before it opens, the flower tube slowly lifts upward. That is the sign that tonight is the night.</p>
+      </div>
+
+      <!-- these stay as they are all night -->
+      <p class="abs nav" id="statusWord" style="left:56px">● LIVE — OPENING</p>
+      <p class="abs center nav"><button class="nav-link about-link">ABOUT</button> &nbsp;·&nbsp; <a class="nav-link" href="https://www.nybg.org/" target="_blank" rel="noopener">VISIT</a></p>
+      <p class="abs caption date">JUL 17, 2027</p>
+      <p class="abs small info">NEW YORK BOTANICAL GARDEN<br>2900 SOUTHERN BLVD<br>BRONX, NY 10458<br>FREE ENTRY</p>
+      <p class="abs caption" id="meta">SCENT: FAINT &nbsp;·&nbsp; TEMP: 23°C</p>
+      <p class="abs caption label" style="left:964px">20:00</p>
+      <p class="abs caption label" style="right:47px">23:30</p>
+
+      <!-- and these too -->
+      <p id="clock" aria-label="Time in New York">20:27</p>
+      <p class="abs" id="readout">BLOOM 26%</p>
+      <svg id="icon" class="abs" width="72" height="72" aria-hidden="true"></svg>
+
+      <!-- the timeline is a slider: drag the dot from 20:00 to 23:30 -->
+      <input id="timeline" class="abs" type="range" min="0" max="210" step="1" value="27" aria-label="Time of the bloom night, 20:00 to 23:30">
+    </section>
+
+    <!-- =====================================================
+         SCREEN 3 — WILT: after 23:30, the record of the night
+         ===================================================== -->
+    <section id="wiltScreen" class="screen green hidden">
+      <p class="abs center nav-light"><button class="nav-link about-link">ABOUT</button> &nbsp;·&nbsp; <a class="nav-link" href="https://www.nybg.org/" target="_blank" rel="noopener">VISIT</a></p>
+      <img class="drawing" src="images/wilt.svg" alt="The cereus, closed and hanging, with fallen petals" style="top:-16px;height:898px">
+
+      <div class="record">
+        <p class="record-label">RECORD OF THE NIGHT</p>
+        <div class="record-line"></div>
+        <div class="record-item" style="top:146px"><i></i><b>20:04</b><em>first petal moves</em></div>
+        <div class="record-item" style="top:196px"><i></i><b>20:50</b><em>half open</em></div>
+        <div class="record-item" style="top:246px"><i></i><b>21:45</b><em>full bloom · 412 visitors</em></div>
+        <div class="record-item" style="top:296px"><i></i><b>22:10</b><em>scent at its strongest</em></div>
+        <div class="record-item" style="top:346px"><i></i><b>22:25</b><em>petals begin to close</em></div>
+        <div class="record-item" style="top:396px"><i></i><b>23:30</b><em>closed</em></div>
+      </div>
+
+      <p class="abs center big-line">CLOSED &nbsp;·&nbsp; BLOOMED 3 H 30 M</p>
+      <p class="abs center-desc wilt-desc">Tonight the cereus opened at 20:00 and closed at 23:30. It will bloom again next summer. Until then, you can replay the night here.</p>
+      <button id="replay" class="abs replay" title="Watch the whole night again">REPLAY THE NIGHT IN 30 S →</button>
+      <p class="abs center info-line">NEW YORK BOTANICAL GARDEN · &nbsp;2900 SOUTHERN BLVD, BRONX, NY 10458 · &nbsp;BLOOMED JUL 17, 2027 · &nbsp;20:00–23:30 · &nbsp;FREE ENTRY</p>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 4 — ABOUT: what this website is
+         ===================================================== -->
+    <section id="aboutScreen" class="screen green hidden">
+      <p class="abs center nav-light"><button class="nav-link about-link">ABOUT</button> &nbsp;·&nbsp; <a class="nav-link" href="https://www.nybg.org/" target="_blank" rel="noopener">VISIT</a></p>
+      <h1 class="abs center about-title">About</h1>
+      <p class="abs about-intro">One Night Bloom follows the night-blooming cereus at the New York Botanical Garden through the one night each year it flowers. The site counts down to that night, then lets you move through it from 20:00 to 23:30 and watch the flower open and close.</p>
+
+      <!-- the flower: a short story -->
+      <div class="about-flower">
+        <p class="about-label">THE FLOWER</p>
+        <p class="about-body">Known in China as tán huā (昙花), the night-blooming cereus is a spineless cactus from southern Mexico and Central America. It grows on trees in warm, shady forests, with long flat stems that look like leaves. Its large white flowers open only after dark and fill the air with scent. Once a bloom is fully open, it starts to wither within one or two hours, and the whole show lasts about four hours. That is why, in Chinese, tán huā yí xiàn (昙花一现) describes something beautiful that is gone almost as soon as it appears.</p>
+      </div>
+
+      <!-- the four fallen petals, just above the bottom line -->
+      <svg class="drawing" viewBox="0 0 1440 900" aria-hidden="true">
+        <g transform="translate(603 785) rotate(-82)"><ellipse cx="6" cy="35" rx="6" ry="35" fill="#CFC3A8" fill-opacity="0.35"/></g>
+        <g transform="translate(703 801) rotate(-100)"><ellipse cx="6" cy="35" rx="6" ry="35" fill="#CFC3A8" fill-opacity="0.5"/></g>
+        <g transform="translate(793 779) rotate(-70)"><ellipse cx="6" cy="35" rx="6" ry="35" fill="#CFC3A8" fill-opacity="0.4"/></g>
+        <g transform="translate(523 805) rotate(-94)"><ellipse cx="6" cy="35" rx="6" ry="35" fill="#CFC3A8" fill-opacity="0.3"/></g>
+      </svg>
+
+      <p class="abs center info-line">NEW YORK BOTANICAL GARDEN · &nbsp;2900 SOUTHERN BLVD, BRONX, NY 10458 · &nbsp;EXPECTED JUL 17, 2027 · &nbsp;20:00–23:30 · &nbsp;FREE ENTRY</p>
+    </section>
+
+    <!-- on every screen: the title goes to the next screen (Bud → Night → Wilt → Bud; About → Bud) -->
+    <button id="home" class="abs small-title" title="Next screen">One Night Bloom</button>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
